@@ -1,0 +1,64 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <RootNamespace>SamSWAT.FireSupport.ArysReloaded.Fika</RootNamespace>
+    <!--
+      This assembly holds every type that references Fika.Core. It has no BepInPlugin,
+      so BepInEx never chainloads it; FireSupportFikaPlugin loads it explicitly only
+      after confirming com.fika.core is present. The assembly name matches the shipped
+      file name so runtime assembly resolution finds it without renaming.
+    -->
+    <AssemblyName>Tylevo.TacticalServicesControl.Fika.Interop</AssemblyName>
+    <TargetFramework>netstandard2.1</TargetFramework>
+    <LangVersion>latest</LangVersion>
+    <Authors>Tylevo, SamSWAT, Arys</Authors>
+    <Copyright>Copyright (c) Tylevo, SamSWAT, Arys 2026</Copyright>
+    <IsPackable>false</IsPackable>
+    <AssemblyCSharpReferenceFile Condition=" '$(AssemblyCSharpReferenceFile)' == '' ">Assembly-CSharp.dll</AssemblyCSharpReferenceFile>
+  </PropertyGroup>
+
+  <PropertyGroup Condition="$([System.String]::Copy('$(Configuration)').Equals('SPT-4.1 Release'))">
+    <AssemblyCSharpReferenceFile>hollowed.dll</AssemblyCSharpReferenceFile>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Reference Include="Assembly-CSharp">
+      <HintPath>$(TscSharedAssembliesRoot)$(SptVersion)\$(AssemblyCSharpReferenceFile)</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="BepInEx">
+      <HintPath>$(TscSharedAssembliesRoot)$(SptVersion)\BepInEx.dll</HintPath>
+    </Reference>
+    <Reference Include="Comfort">
+      <HintPath>$(TscSharedAssembliesRoot)$(SptVersion)\Comfort.dll</HintPath>
+    </Reference>
+    <Reference Include="Fika.Core">
+      <HintPath>$(SptBepInExPluginsDir)Fika\Fika.Core.dll</HintPath>
+    </Reference>
+    <Reference Include="UniTask">
+      <HintPath>$(SptBepInExPluginsDir)UnityToolkit\UniTask.dll</HintPath>
+    </Reference>
+    <Reference Include="UnityEngine">
+      <HintPath>$(TscSharedAssembliesRoot)$(SptVersion)\UnityEngine.dll</HintPath>
+    </Reference>
+    <Reference Include="UnityEngine.CoreModule">
+      <HintPath>$(TscSharedAssembliesRoot)$(SptVersion)\UnityEngine.CoreModule.dll</HintPath>
+    </Reference>
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\SamSWAT.FireSupport\SamSWAT.FireSupport.Core.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <None Remove="build\**" />
+    <Compile Remove="build\**" />
+    <EmbeddedResource Remove="build\**" />
+    <None Remove="obj\**" />
+    <Compile Remove="obj\**" />
+    <EmbeddedResource Remove="obj\**" />
+  </ItemGroup>
+
+  <Target Name="PostBuild" AfterTargets="PostBuildEvent" Condition=" '$(SkipTscDeploy)' != 'true' ">
+    <Exec Command="if not exist &quot;$(SptBepInExPluginsDir)$(SolutionName)&quot; (&#xA;    mkdir &quot;$(SptBepInExPluginsDir)$(SolutionName)&quot;&#xA;)&#xA;&#xA;copy &quot;$(TargetPath)&quot; &quot;$(SptBepInExPluginsDir)$(SolutionName)\$(TargetFileName)&quot;" />
+  </Target>
+</Project>

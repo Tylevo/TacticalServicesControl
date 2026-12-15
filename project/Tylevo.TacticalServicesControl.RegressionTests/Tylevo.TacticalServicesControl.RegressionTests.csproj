@@ -1,0 +1,346 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0</TargetFramework>
+    <RootNamespace>Tylevo.TacticalServicesControl.RegressionTests</RootNamespace>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <IsPackable>false</IsPackable>
+  </PropertyGroup>
+
+  <!--
+    Deliberately source-link the small production seams under test. This project
+    has no NuGet packages and no references to EFT, SPT, BepInEx, Unity, WTT, or
+    Fika binaries, so it is safe to run in public CI.
+  -->
+  <ItemGroup>
+    <Using Include="Tylevo.TacticalServicesControl.RegressionTests.ModMetadata" Alias="ModMetadata" />
+    <Compile Include="..\SamSWAT.FireSupport.Server\FireSupportConfigEditorProvider.cs"
+             Link="Production\FireSupportConfigEditorProvider.cs" />
+    <Compile Include="..\SamSWAT.FireSupport.Server\FireSupportAuthorizationLedger.cs"
+             Link="Production\FireSupportAuthorizationLedger.cs" />
+    <Compile Include="..\SamSWAT.FireSupport.Server\FireSupportAuthorizationLedger.History.cs"
+             Link="Production\FireSupportAuthorizationLedger.History.cs" />
+    <Compile Include="..\SamSWAT.FireSupport\Unity\FireSupportPurchaseHistory.cs"
+             Link="Production\FireSupportPurchaseHistory.cs" />
+    <Compile Include="..\SamSWAT.FireSupport.Server\FireSupportServerConfigMigration.cs"
+             Link="Production\FireSupportServerConfigMigration.cs" />
+    <Compile Include="..\SamSWAT.FireSupport.Server\FireSupportServerConfigService.cs"
+             Link="Production\FireSupportServerConfigService.cs" />
+    <Compile Include="..\SamSWAT.FireSupport.Server\FireSupportPresetCatalog.cs"
+             Link="Production\FireSupportPresetCatalog.cs" />
+    <Compile Include="..\SamSWAT.FireSupport.Server\FireSupportPresetStore.cs"
+             Link="Production\FireSupportPresetStore.cs" />
+    <Compile Include="..\SamSWAT.FireSupport.Server\TscPilotProgressionService.cs"
+             Link="Production\TscPilotProgressionService.cs" />
+    <Compile Include="..\SamSWAT.FireSupport.Server\TscPilotQuestlinePolicy.cs"
+             Link="Production\TscPilotQuestlinePolicy.cs" />
+    <Compile Include="..\SamSWAT.FireSupport.Server\FireSupportStashCurrencySnapshot.cs"
+             Link="Production\FireSupportStashCurrencySnapshot.cs" />
+    <Compile Include="..\SamSWAT.FireSupport\Unity\CargoTimingPolicy.cs"
+             Link="Production\CargoTimingPolicy.cs" />
+    <Compile Include="..\SamSWAT.FireSupport\Unity\CargoGridPolicy.cs"
+             Link="Production\CargoGridPolicy.cs" />
+    <Compile Include="..\SamSWAT.FireSupport\Unity\CargoTransferServiceData.cs"
+             Link="Production\CargoTransferServiceData.cs" />
+    <Compile Include="..\SamSWAT.FireSupport\Unity\PhonePresentationTransition.cs"
+             Link="Production\PhonePresentationTransition.cs" />
+    <Compile Include="..\SamSWAT.FireSupport\Unity\PhonePurchaseDeploymentTransition.cs"
+             Link="Production\PhonePurchaseDeploymentTransition.cs" />
+    <Compile Include="..\SamSWAT.FireSupport\Unity\PhoneDeploymentHandoff.cs"
+             Link="Production\PhoneDeploymentHandoff.cs" />
+    <Compile Include="..\SamSWAT.FireSupport\Unity\PhoneZoomPolicy.cs"
+             Link="Production\PhoneZoomPolicy.cs" />
+    <Compile Include="..\SamSWAT.FireSupport\Unity\TerraGroupPhoneState.cs" Link="Production\TerraGroupPhoneState.cs" />
+    <Compile Include="..\SamSWAT.FireSupport\Unity\UplinkGesture.cs" Link="Production\UplinkGesture.cs" />
+    <Compile Include="..\SamSWAT.FireSupport\Unity\PhoneMenuLayout.cs"
+             Link="Production\PhoneMenuLayout.cs" />
+    <Compile Include="..\SamSWAT.FireSupport\Unity\PhoneServiceMenu.cs"
+             Link="Production\PhoneServiceMenu.cs" />
+    <Compile Include="..\SamSWAT.FireSupport\Unity\UplinkColors.cs"
+             Link="Production\UplinkColors.cs" />
+    <Compile Include="..\SamSWAT.FireSupport\Unity\UplinkTypeMetrics.cs"
+             Link="Production\UplinkTypeMetrics.cs" />
+    <Compile Include="..\SamSWAT.FireSupport\Unity\UavPhoneLaunchMode.cs"
+             Link="Production\UavPhoneLaunchMode.cs" />
+    <Compile Include="..\SamSWAT.FireSupport\Unity\PhonePointerAction.cs"
+             Link="Production\PhonePointerAction.cs" />
+    <Compile Include="..\SamSWAT.FireSupport\Unity\PhonePointerGesture.cs"
+             Link="Production\PhonePointerGesture.cs" />
+    <Compile Include="..\SamSWAT.FireSupport\Unity\Uh60CargoDepartureNetworking.cs"
+             Link="Production\Uh60CargoDepartureNetworking.cs" />
+    <Compile Include="..\SamSWAT.FireSupport.Server\FireSupportUh60TransferMarkerStore.cs"
+             Link="Production\FireSupportUh60TransferMarkerStore.cs" />
+    <Compile Include="..\SamSWAT.FireSupport.Server\FireSupportUh60TransferFeeJournal.cs"
+             Link="Production\FireSupportUh60TransferFeeJournal.cs" />
+    <Compile Include="..\SamSWAT.FireSupport.Server\FireSupportUh60TransferFeeService.cs"
+             Link="Production\FireSupportUh60TransferFeeService.cs" />
+    <Compile Include="..\SamSWAT.FireSupport.Server\FireSupportProfileMutationGate.cs"
+             Link="Production\FireSupportProfileMutationGate.cs" />
+    <Compile Include="..\SamSWAT.FireSupport.Server\TscUplinkSpecialSlotService.cs"
+             Link="Production\TscUplinkSpecialSlotService.cs" />
+    <Compile Include="..\SamSWAT.FireSupport.Server\TscUplinkProfileMigrationOnLoad.cs"
+             Link="Production\TscUplinkProfileMigrationOnLoad.cs" />
+    <Compile Include="..\SamSWAT.FireSupport.Server\TscPilotProfileMigrationOnLoad.cs"
+             Link="Production\TscPilotProfileMigrationOnLoad.cs" />
+    <Compile Include="..\SamSWAT.FireSupport\Unity\MortarStrikeMessages.cs"
+             Link="Production\MortarStrikeMessages.cs" />
+    <Compile Include="..\SamSWAT.FireSupport\Unity\EscortServiceMessages.cs"
+             Link="Production\EscortServiceMessages.cs" />
+    <Compile Include="..\SamSWAT.FireSupport\Unity\FireSupportDeploymentSelection.cs"
+             Link="Production\FireSupportDeploymentSelection.cs" />
+    <Compile Include="..\SamSWAT.FireSupport\Unity\ESupportType.cs"
+             Link="Production\ESupportType.cs" />
+    <Compile Include="..\SamSWAT.FireSupport\Unity\FireSupportRequestOrigin.cs"
+             Link="Production\FireSupportRequestOrigin.cs" />
+    <Compile Include="..\SamSWAT.FireSupport\Integration\DangerCloseLeaseRegistry.cs"
+             Link="Production\DangerCloseLeaseRegistry.cs" />
+    <Compile Include="..\SamSWAT.FireSupport\Integration\DangerCloseIncomingCallState.cs"
+             Link="Production\DangerCloseIncomingCallState.cs" />
+    <Compile Include="..\SamSWAT.FireSupport\Integration\DangerCloseWarningContract.cs"
+             Link="Production\DangerCloseWarningContract.cs" />
+    <Compile Include="..\SamSWAT.FireSupport\Integration\DangerCloseWarningRegistry.cs"
+             Link="Production\DangerCloseWarningRegistry.cs" />
+    <Compile Include="..\SamSWAT.FireSupport.Server\Integration\SeasonalModifiersServerBridge.cs"
+             Link="Production\SeasonalModifiersServerBridge.cs" />
+    <Compile Include="..\SamSWAT.FireSupport\Unity\RaidOpsFireSupportServerConfig.cs"
+             Link="Production\RaidOpsFireSupportServerConfig.cs" />
+    <Compile Include="..\SamSWAT.FireSupport\Unity\FireSupportAuthorizationUse.cs"
+             Link="Production\FireSupportAuthorizationUse.cs" />
+    <Compile Include="..\SamSWAT.FireSupport\Unity\FireSupportProgressionState.cs"
+             Link="Production\FireSupportProgressionState.cs" />
+    <Compile Include="..\SamSWAT.FireSupport\Unity\PaymentCurrency.cs"
+             Link="Production\PaymentCurrency.cs" />
+    <Compile Include="..\SamSWAT.FireSupport\Unity\ServicePaymentPolicy.cs"
+             Link="Production\ServicePaymentPolicy.cs" />
+    <Compile Include="..\SamSWAT.FireSupport\Unity\StashCurrencyCoveragePolicy.cs"
+             Link="Production\StashCurrencyCoveragePolicy.cs" />
+    <Compile Include="..\SamSWAT.FireSupport\Unity\PaymentMode.cs"
+             Link="Production\PaymentMode.cs" />
+    <Compile Include="..\SamSWAT.FireSupport\Unity\PaymentSource.cs"
+             Link="Production\PaymentSource.cs" />
+    <Compile Include="..\SamSWAT.FireSupport\Unity\AuthorizationConsumePolicy.cs"
+             Link="Production\AuthorizationConsumePolicy.cs" />
+    <Compile Include="..\SamSWAT.FireSupport\Unity\AuthorizationSnapshotPresence.cs"
+             Link="Production\AuthorizationSnapshotPresence.cs" />
+    <Compile Include="..\SamSWAT.FireSupport\Unity\FireSupportTuningSettings.cs"
+             Link="Production\FireSupportTuningSettings.cs" />
+    <Compile Include="..\SamSWAT.FireSupport\Unity\Vehicles\A10HeadlessFikaMode.cs"
+             Link="Production\A10HeadlessFikaMode.cs" />
+    <Compile Include="..\SamSWAT.FireSupport\Unity\Vehicles\A10ProjectileOwnerMode.cs"
+             Link="Production\A10ProjectileOwnerMode.cs" />
+    <Compile Include="..\SamSWAT.FireSupport\Unity\Vehicles\A10TracerSegment.cs"
+             Link="Production\A10TracerSegment.cs" />
+    <Compile Include="..\SamSWAT.FireSupport\Unity\Vehicles\JetReturnPath.cs"
+             Link="Production\JetReturnPath.cs" />
+    <Compile Include="..\SamSWAT.FireSupport\Unity\Vehicles\JetTrailMotion.cs"
+             Link="Production\JetTrailMotion.cs" />
+    <Compile Include="..\SamSWAT.FireSupport\Unity\Vehicles\A10AudioTiming.cs"
+             Link="Production\A10AudioTiming.cs" />
+    <Compile Include="..\SamSWAT.FireSupport\Unity\Vehicles\A10ShotPlanner.cs"
+             Link="Production\A10ShotPlanner.cs" />
+    <Compile Include="..\SamSWAT.FireSupport\Unity\Vehicles\A10BallisticSolver.cs"
+             Link="Production\A10BallisticSolver.cs" />
+    <Compile Include="..\SamSWAT.FireSupport\Unity\Vehicles\A10EftTrajectoryEvaluator.cs"
+             Link="Production\A10EftTrajectoryEvaluator.cs" />
+    <Compile Include="..\SamSWAT.FireSupport\Unity\Vehicles\A10HeadlessShotTiming.cs"
+             Link="Production\A10HeadlessShotTiming.cs" />
+    <Compile Include="..\SamSWAT.FireSupport\Unity\Vehicles\A10TracerBurst.cs"
+             Link="Production\A10TracerBurst.cs" />
+    <Compile Include="..\SamSWAT.FireSupport.Fika.Interop\A10TracerBurstPacket.cs"
+             Link="Production\A10TracerBurstPacket.cs" />
+    <Compile Include="..\SamSWAT.FireSupport.Fika.Interop\FireSupportSettingsPacket.cs"
+             Link="Production\FireSupportSettingsPacket.cs" />
+    <Compile Include="..\SamSWAT.FireSupport.Fika.Interop\FireSupportRequestPacket.cs"
+             Link="Production\FireSupportRequestPacket.cs" />
+    <Compile Include="..\SamSWAT.FireSupport.Fika.Interop\FireSupportAuthorityResultPacket.cs"
+             Link="Production\FireSupportAuthorityResultPacket.cs" />
+    <Compile Include="..\SamSWAT.FireSupport.Fika.Interop\FireSupportCancelPacket.cs"
+             Link="Production\FireSupportCancelPacket.cs" />
+    <Compile Include="..\SamSWAT.FireSupport.Fika.Interop\DangerCloseWarningPacket.cs"
+             Link="Production\DangerCloseWarningPacket.cs" />
+    <Compile Include="..\SamSWAT.FireSupport.Fika.Interop\Uh60CargoDeparturePacket.cs"
+             Link="Production\Uh60CargoDeparturePacket.cs" />
+    <Compile Include="..\SamSWAT.FireSupport.Fika.Interop\FireSupportServiceSemantics.cs"
+             Link="Production\FireSupportServiceSemantics.cs" />
+    <Compile Include="..\SamSWAT.FireSupport.Fika.Interop\RequestLifecycle.cs"
+             Link="Production\RequestLifecycle.cs" />
+
+    <!-- Dependency-free extraction seams shared with runtime production code. -->
+    <Compile Include="..\SamSWAT.FireSupport\Unity\ExtractionTimingPolicy.cs"
+             Link="Production\ExtractionTimingPolicy.cs" />
+    <Compile Include="..\SamSWAT.FireSupport\Unity\ServiceDefaults.cs"
+             Link="Production\ServiceDefaults.cs" />
+    <Compile Include="..\SamSWAT.FireSupport\Unity\ExtractionCountdownClock.cs"
+             Link="Production\ExtractionCountdownClock.cs" />
+    <!-- The hoist pickup: its numbers and rules, and its sounds (no Unity types). -->
+    <Compile Include="..\SamSWAT.FireSupport\Unity\Hoist\HoistBoarding.cs"
+             Link="Production\HoistBoarding.cs" />
+    <Compile Include="..\SamSWAT.FireSupport\Unity\DedicatedCargoTicket.cs" Link="Production\DedicatedCargoTicket.cs" />
+    <Compile Include="..\SamSWAT.FireSupport\Integration\DedicatedCoverRoster.cs" Link="Production\DedicatedCoverRoster.cs" />
+    <Compile Include="..\SamSWAT.FireSupport\Integration\DedicatedPickup.cs" Link="Production\DedicatedPickup.cs" />
+    <Compile Include="..\SamSWAT.FireSupport\Integration\DedicatedServices.cs" Link="Production\DedicatedServices.cs" />
+    <Compile Include="..\SamSWAT.FireSupport\Integration\FultonSceneSync.cs" Link="Production\FultonSceneSync.cs" />
+    <Compile Include="..\SamSWAT.FireSupport\Integration\FultonTeam.cs" Link="Production\FultonTeam.cs" />
+    <Compile Include="..\SamSWAT.FireSupport\Integration\ArmPoseSync.cs" Link="Production\ArmPoseSync.cs" />
+    <Compile Include="..\SamSWAT.FireSupport\Unity\ExtractionStowFit.cs" Link="Production\ExtractionStowFit.cs" />
+    <Compile Include="..\SamSWAT.FireSupport\Unity\SlingMotion.cs" Link="Production\SlingMotion.cs" />
+    <Compile Include="..\SamSWAT.FireSupport\Unity\Hoist\HoistRideCue.cs"
+             Link="Production\HoistRideCue.cs" />
+    <Compile Include="..\SamSWAT.FireSupport.Fika.Interop\HoistRidePacket.cs"
+             Link="Production\HoistRidePacket.cs" />
+    <Compile Include="..\SamSWAT.FireSupport\Unity\Hoist\TeamHoistMessage.cs"
+             Link="Production\TeamHoistMessage.cs" />
+    <Compile Include="..\SamSWAT.FireSupport.Fika.Interop\TeamHoistPacket.cs"
+             Link="Production\TeamHoistPacket.cs" />
+    <Compile Include="..\SamSWAT.FireSupport.Fika.Interop\TeamHoistQueue.cs"
+             Link="Production\TeamHoistQueue.cs" />
+    <Compile Include="..\SamSWAT.FireSupport\Unity\Hoist\HoistPolicy.cs"
+             Link="Production\HoistPolicy.cs" />
+    <Compile Include="..\SamSWAT.FireSupport\Unity\Hoist\CargoMotion.cs"
+             Link="Production\CargoMotion.cs" />
+    <Compile Include="..\SamSWAT.FireSupport\Unity\Hoist\HoistAudioMath.cs"
+             Link="Production\HoistAudioMath.cs" />
+    <!-- The hoist rider's harnessed pose and the Fulton body solver it runs on (pure System.Numerics). -->
+    <Compile Include="..\SamSWAT.FireSupport\Unity\Hoist\HoistBodyPose.cs"
+             Link="Production\HoistBodyPose.cs" />
+    <!-- The v2 hanging pose (balanced under the hook) and its motion (sway, turn, slack limbs), next to the original. -->
+    <Compile Include="..\SamSWAT.FireSupport\Unity\Hoist\HoistBodyPoseV2.cs"
+             Link="Production\HoistBodyPoseV2.cs" />
+    <Compile Include="..\SamSWAT.FireSupport\Unity\Hoist\HoistGunHold.cs"
+             Link="Production\HoistGunHold.cs" />
+    <Compile Include="..\SamSWAT.FireSupport\Unity\Hoist\HoistBodyMotionV2.cs"
+             Link="Production\HoistBodyMotionV2.cs" />
+    <Compile Include="..\SamSWAT.FireSupport\Unity\Hoist\HoistHarnessConformV2.cs"
+             Link="Production\HoistHarnessConformV2.cs" />
+    <Compile Include="..\SamSWAT.FireSupport\Unity\Hoist\HoistClipOn.cs"
+             Link="Production\HoistClipOn.cs" />
+    <Compile Include="..\SamSWAT.FireSupport\Unity\Hoist\HoistDeliveryClip.cs"
+             Link="Production\HoistDeliveryClip.cs" />
+    <Compile Include="..\SamSWAT.FireSupport\Unity\Hoist\HarnessWave.cs"
+             Link="Production\HarnessWave.cs" />
+    <!-- The helicopter rotor wash: strength from height, dust ring, ground kind, puff sprite (no Unity types). -->
+    <Compile Include="..\SamSWAT.FireSupport\Unity\Vehicles\RotorWashMath.cs"
+             Link="Production\RotorWashMath.cs" />
+
+    <!-- The Fulton card's text when the TSC Fulton add-on is missing (TSC side, no game types). -->
+    <Compile Include="..\SamSWAT.FireSupport\Unity\FultonAddonMessages.cs"
+             Link="Production\FultonAddonMessages.cs" />
+
+    <!-- Dependency-free Fulton seams from the TSC Fulton add-on: timing, flight plan and settlement rules. -->
+    <Compile Include="..\Tylevo.TacticalServicesControl.Fulton\Fulton\FultonTimingPolicy.cs"
+             Link="Production\FultonTimingPolicy.cs" />
+    <Compile Include="..\Tylevo.TacticalServicesControl.Fulton\Fulton\FultonFlightPlanner.cs"
+             Link="Production\FultonFlightPlanner.cs" />
+    <Compile Include="..\Tylevo.TacticalServicesControl.Fulton\Fulton\FultonLifecycle.cs"
+             Link="Production\FultonLifecycle.cs" />
+    <Compile Include="..\Tylevo.TacticalServicesControl.Fulton\Fulton\FultonDropPlanner.cs"
+             Link="Production\FultonDropPlanner.cs" />
+    <Compile Include="..\Tylevo.TacticalServicesControl.Fulton\Fulton\FultonAirframe.cs"
+             Link="Production\FultonAirframe.cs" />
+    <Compile Include="..\Tylevo.TacticalServicesControl.Fulton\Fulton\FultonIngress.cs"
+             Link="Production\FultonIngress.cs" />
+    <Compile Include="..\Tylevo.TacticalServicesControl.Fulton\Fulton\FultonBalloonDeployment.cs"
+             Link="Production\FultonBalloonDeployment.cs" />
+    <Compile Include="..\Tylevo.TacticalServicesControl.Fulton\Fulton\FultonLineTail.cs"
+             Link="Production\FultonLineTail.cs" />
+    <Compile Include="..\Tylevo.TacticalServicesControl.Fulton\Fulton\FultonAircraftEffects.cs"
+             Link="Production\FultonAircraftEffects.cs" />
+    <Compile Include="..\Tylevo.TacticalServicesControl.Fulton\Fulton\FultonAudioMath.cs"
+             Link="Production\FultonAudioMath.cs" />
+    <Compile Include="..\Tylevo.TacticalServicesControl.Fulton\Fulton\FultonFlightPath.cs"
+             Link="Production\FultonFlightPath.cs" />
+    <Compile Include="..\Tylevo.TacticalServicesControl.Fulton\Fulton\FultonGoAroundPlanner.cs"
+             Link="Production\FultonGoAroundPlanner.cs" />
+    <Compile Include="..\Tylevo.TacticalServicesControl.Fulton\Fulton\FultonWindMath.cs"
+             Link="Production\FultonWindMath.cs" />
+    <Compile Include="..\Tylevo.TacticalServicesControl.Fulton\Fulton\FultonCallouts.cs"
+             Link="Production\FultonCallouts.cs" />
+    <Compile Include="..\Tylevo.TacticalServicesControl.Fulton\Fulton\FultonHudFade.cs"
+             Link="Production\FultonHudFade.cs" />
+    <Compile Include="..\Tylevo.TacticalServicesControl.Fulton\Fulton\FultonAirborne.cs" Link="Production\FultonAirborne.cs" />
+    <Compile Include="..\Tylevo.TacticalServicesControl.Fulton\Fulton\FultonDangle.cs"
+             Link="Production\FultonDangle.cs" />
+    <!-- Round 10: the body on the line on EFT's own skeleton, and the harness's fit over the gear. -->
+    <Compile Include="..\SamSWAT.FireSupport\Unity\Fulton\FultonSkeleton.cs"
+             Link="Production\FultonSkeleton.cs" />
+    <Compile Include="..\SamSWAT.FireSupport\Unity\Fulton\FultonBodyPose.cs"
+             Link="Production\FultonBodyPose.cs" />
+    <Compile Include="..\SamSWAT.FireSupport\Unity\Fulton\FultonBodyMath.cs"
+             Link="Production\FultonBodyMath.cs" />
+    <!-- The hoist harness's fit over the gear (the Fulton chest harness's rules, and the waist belt and leg loops). -->
+    <Compile Include="..\SamSWAT.FireSupport\Unity\Hoist\HoistBandFit.cs"
+             Link="Production\HoistBandFit.cs" />
+    <Compile Include="..\SamSWAT.FireSupport\Unity\Fulton\FultonHarnessFit.cs"
+             Link="Production\FultonHarnessFit.cs" />
+
+    <!-- The EXO-7 tablet in place of the Uplink's old phone body: file reader and fit (no Unity types). -->
+    <Compile Include="..\SamSWAT.FireSupport\Unity\WristDevicePack.cs" Link="Production\WristDevicePack.cs" />
+    <Compile Include="..\SamSWAT.FireSupport\Unity\ClientContent.cs" Link="Production\ClientContent.cs" />
+    <Compile Include="..\SamSWAT.FireSupport\Unity\UplinkTabletData.cs"
+             Link="Production\UplinkTabletData.cs" />
+    <Compile Include="..\SamSWAT.FireSupport\Unity\UplinkTabletFit.cs"
+             Link="Production\UplinkTabletFit.cs" />
+    <!-- The arm tablet (step 2): strap file reader and the fit on the forearm (no Unity types). -->
+    <Compile Include="..\SamSWAT.FireSupport\Unity\UplinkStrapData.cs"
+             Link="Production\UplinkStrapData.cs" />
+    <Compile Include="..\SamSWAT.FireSupport\Unity\UplinkArmFit.cs"
+             Link="Production\UplinkArmFit.cs" />
+    <Compile Include="..\SamSWAT.FireSupport\Unity\UplinkWristMath.cs"
+             Link="Production\UplinkWristMath.cs" />
+    <!-- The development trigger's hotkey rule, and which other hotkeys a press can set off. -->
+    <Compile Include="..\Tylevo.TacticalServicesControl.Fulton\Fulton\FultonHotkeyRules.cs"
+             Link="Production\FultonHotkeyRules.cs" />
+    <!-- The development follow camera's placement. -->
+    <!-- Round 11: the suit-up at the kit (the harness's hinges, the choreography, when it runs). -->
+    <Compile Include="..\Tylevo.TacticalServicesControl.Fulton\Fulton\FultonHarnessRig.cs"
+             Link="Production\FultonHarnessRig.cs" />
+    <Compile Include="..\Tylevo.TacticalServicesControl.Fulton\Fulton\FultonDonning.cs"
+             Link="Production\FultonDonning.cs" />
+    <Compile Include="..\Tylevo.TacticalServicesControl.Fulton\Fulton\FultonKitMotions.cs"
+             Link="Production\FultonKitMotions.cs" />
+    <Compile Include="..\Tylevo.TacticalServicesControl.Fulton\Fulton\FultonRescueMotion.cs"
+             Link="Production\FultonRescueMotion.cs" />
+    <Compile Include="..\Tylevo.TacticalServicesControl.Fulton\Fulton\FultonCaseMotion.cs"
+             Link="Production\FultonCaseMotion.cs" />
+    <Compile Include="..\Tylevo.TacticalServicesControl.Fulton\Fulton\FultonSuitUpPolicy.cs"
+             Link="Production\FultonSuitUpPolicy.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="..\SamSWAT.FireSupport.Server\DeliverySaveRetry.cs" Link="Production\DeliverySaveRetry.cs" />
+    <Compile Include="..\SamSWAT.FireSupport.Server\DeliveryManifest.cs" Link="Production\DeliveryManifest.cs" />
+    <Compile Include="..\SamSWAT.FireSupport\Unity\ExtractionRouting.cs" Link="Production\ExtractionRouting.cs" />
+  </ItemGroup>
+  <PropertyGroup Condition="'$(TscPrivateFilming)' == 'true'">
+    <DefineConstants>$(DefineConstants);TSC_PRIVATE_FILMING</DefineConstants>
+  </PropertyGroup>
+  <ItemGroup Condition="'$(TscPrivateFilming)' == 'true'">
+    <Compile Include="..\Tylevo.TacticalServicesControl.DuckCam\JetReel.cs"
+             Link="Production\JetReel.cs" />
+    <Compile Include="..\Tylevo.TacticalServicesControl.DuckCam\HoistReel.cs"
+             Link="Production\HoistReel.cs" />
+    <Compile Include="..\Tylevo.TacticalServicesControl.DuckCam\FultonReel.cs"
+             Link="Production\FultonReel.cs" />
+    <Compile Include="..\Tylevo.TacticalServicesControl.Fulton\Filming\FultonFilmClock.cs"
+             Link="Production\FultonFilmClock.cs" />
+    <Compile Include="..\Tylevo.TacticalServicesControl.DuckCam\FlyoutMix.cs"
+             Link="Production\FlyoutMix.cs" />
+    <Compile Include="..\Tylevo.TacticalServicesControl.Fulton\Fulton\FultonAircraftCameraPolicy.cs"
+             Link="Production\FultonAircraftCameraPolicy.cs" />
+    <Compile Include="..\Tylevo.TacticalServicesControl.Fulton\Fulton\FultonFollowView.cs"
+             Link="Production\FultonFollowView.cs" />
+  </ItemGroup>
+  <ItemGroup Condition="'$(TscPrivateFilming)' != 'true'">
+    <Compile Remove="Tests\FultonAircraftCameraTests.cs" />
+    <Compile Remove="Tests\FultonFollowCameraTests.cs" />
+    <Compile Remove="Tests\FultonCameraTests.cs" />
+    <Compile Remove="Tests\JetReelTests.cs" />
+    <Compile Remove="Tests\PrivateRecordingTests.cs" />
+    <Compile Remove="Tests\FultonFilmTests.cs" />
+    <Compile Remove="Tests\FultonDevTriggerTests.cs" />
+    <Compile Remove="Tests\FultonRound16Tests.cs" />
+    <Compile Remove="Tests\FultonRound17Tests.cs" />
+    <Compile Remove="Tests\FultonRound18Tests.cs" />
+    <Compile Remove="Tests\FultonRound19Tests.cs" />
+  </ItemGroup>
+</Project>

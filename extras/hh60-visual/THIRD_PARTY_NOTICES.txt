@@ -1,0 +1,7 @@
+Icebreaker HH-60 and crew
+Escape from Tarkov assets by Battlestate Games, adapted for Tactical Services Control.
+The TSC code license does not cover the helicopter or crew models and textures.
+
+Scene reference: ManimalIcebreaker by danauraborealis
+https://github.com/danauraborealis/ManimalIcebreaker
+Helicopter appearance and compatibility work: larkloss and Hugo (hugoghx).

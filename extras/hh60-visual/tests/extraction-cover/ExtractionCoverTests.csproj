@@ -1,0 +1,10 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <ItemGroup>
+    <Compile Include="../../../../project/SamSWAT.FireSupport/Integration/DedicatedCoverRoster.cs" Link="Production/DedicatedCoverRoster.cs" />
+    <Compile Include="../../src/Hh60Controller.ExtractionCover.cs" Link="Production/Hh60Controller.ExtractionCover.cs" />
+    <Compile Include="../../src/EscortBenchSafetyPolicy.cs" Link="Production/EscortBenchSafetyPolicy.cs" />
+    <Compile Include="../../src/EscortBurstController.cs" Link="Production/EscortBurstController.cs" />
+    <Compile Include="../../src/SuppressionAim.cs" Link="Production/SuppressionAim.cs" />
+    <Compile Include="../../src/DoorGunFire.cs" Link="Production/DoorGunFire.cs" />
+  </ItemGroup>
+</Project>

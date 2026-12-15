@@ -1,0 +1,162 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <RootNamespace>SamSWAT.FireSupport.ArysReloaded</RootNamespace>
+    <!-- Existing Unity bundles serialize ScriptableObjects against this assembly identity. -->
+    <AssemblyName>SamSWAT.FireSupport.ArysReloaded.Core</AssemblyName>
+    <TargetFramework>netstandard2.1</TargetFramework>
+    <LangVersion>latest</LangVersion>
+    <Authors>Tylevo, SamSWAT, Arys</Authors>
+    <Copyright>Copyright © Tylevo, SamSWAT, Arys 2026</Copyright>
+    <Company />
+    <IsPackable>false</IsPackable>
+    <AssemblyCSharpReferenceFile Condition=" '$(AssemblyCSharpReferenceFile)' == '' ">Assembly-CSharp.dll</AssemblyCSharpReferenceFile>
+  </PropertyGroup>
+
+  <PropertyGroup>
+    <CopyToOutputDir>$(MSBuildThisFileDirectory)CopyToOutput</CopyToOutputDir>
+    <DangerCloseLocalRingtone>$(MSBuildThisFileDirectory)LocalOnly\danger-close-ringtone.mp3</DangerCloseLocalRingtone>
+  </PropertyGroup>
+
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'SPT-4.1 Release|AnyCPU' ">
+    <TargetFramework>netstandard2.1</TargetFramework>
+    <!-- SPT.Modules' exact-build hollowed reference exposes EFT's modding API
+         without shipping or loading the reference assembly at runtime. -->
+    <AssemblyCSharpReferenceFile>hollowed.dll</AssemblyCSharpReferenceFile>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Compile Include="../../extras/hh60-visual/src/*.cs"
+             Exclude="../../extras/hh60-visual/src/EscortBenchModePolicy.cs;../../extras/hh60-visual/src/EscortFlight.cs;../../extras/hh60-visual/src/EscortLights.cs"
+             Link="Unity/HH60/%(Filename)%(Extension)" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Reference Include="0Harmony">
+      <HintPath>$(TscSharedAssembliesRoot)$(SptVersion)\0Harmony.dll</HintPath>
+    </Reference>
+    <Reference Include="Assembly-CSharp">
+      <HintPath>$(TscSharedAssembliesRoot)$(SptVersion)\$(AssemblyCSharpReferenceFile)</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="BepInEx">
+      <HintPath>$(TscSharedAssembliesRoot)$(SptVersion)\BepInEx.dll</HintPath>
+    </Reference>
+    <Reference Include="Comfort">
+      <HintPath>$(TscSharedAssembliesRoot)$(SptVersion)\Comfort.dll</HintPath>
+    </Reference>
+    <Reference Include="DissonanceVoip">
+      <HintPath>$(TscSharedAssembliesRoot)$(SptVersion)\DissonanceVoip.dll</HintPath>
+    </Reference>
+    <Reference Include="ItemComponent.Types">
+      <HintPath>$(TscSharedAssembliesRoot)$(SptVersion)\ItemComponent.Types.dll</HintPath>
+    </Reference>
+    <Reference Include="ItemTemplate.Types">
+      <HintPath>$(TscSharedAssembliesRoot)$(SptVersion)\ItemTemplate.Types.dll</HintPath>
+    </Reference>
+    <Reference Include="Newtonsoft.Json">
+      <HintPath>$(TscSharedAssembliesRoot)$(SptVersion)\Newtonsoft.Json.dll</HintPath>
+    </Reference>
+    <Reference Include="Sirenix.Serialization">
+      <HintPath>$(TscSharedAssembliesRoot)$(SptVersion)\Sirenix.Serialization.dll</HintPath>
+    </Reference>
+    <Reference Include="spt-reflection">
+      <HintPath>$(TscSharedAssembliesRoot)$(SptVersion)\spt-reflection.dll</HintPath>
+    </Reference>
+    <Reference Include="spt-common">
+      <HintPath>$(TscSharedAssembliesRoot)$(SptVersion)\spt-common.dll</HintPath>
+    </Reference>
+    <Reference Include="UniTask">
+      <HintPath>$(SptBepInExPluginsDir)UnityToolkit\UniTask.dll</HintPath>
+    </Reference>
+    <Reference Include="UniTask.Linq">
+      <HintPath>$(SptBepInExPluginsDir)UnityToolkit\UniTask.Linq.dll</HintPath>
+    </Reference>
+    <Reference Include="UnityEngine">
+      <HintPath>$(TscSharedAssembliesRoot)$(SptVersion)\UnityEngine.dll</HintPath>
+    </Reference>
+    <Reference Include="UnityEngine.AnimationModule">
+      <HintPath>$(TscSharedAssembliesRoot)$(SptVersion)\UnityEngine.AnimationModule.dll</HintPath>
+    </Reference>
+    <Reference Include="UnityEngine.AssetBundleModule">
+      <HintPath>$(TscSharedAssembliesRoot)$(SptVersion)\UnityEngine.AssetBundleModule.dll</HintPath>
+    </Reference>
+    <Reference Include="UnityEngine.AudioModule">
+      <HintPath>$(TscSharedAssembliesRoot)$(SptVersion)\UnityEngine.AudioModule.dll</HintPath>
+    </Reference>
+    <Reference Include="UnityEngine.CoreModule">
+      <HintPath>$(TscSharedAssembliesRoot)$(SptVersion)\UnityEngine.CoreModule.dll</HintPath>
+    </Reference>
+    <Reference Include="UnityEngine.InputLegacyModule">
+      <HintPath>$(TscSharedAssembliesRoot)$(SptVersion)\UnityEngine.InputLegacyModule.dll</HintPath>
+    </Reference>
+    <Reference Include="UnityEngine.ImageConversionModule">
+      <HintPath>$(TscSharedAssembliesRoot)$(SptVersion)\UnityEngine.ImageConversionModule.dll</HintPath>
+    </Reference>
+    <Reference Include="UnityEngine.ParticleSystemModule">
+      <HintPath>$(TscSharedAssembliesRoot)$(SptVersion)\UnityEngine.ParticleSystemModule.dll</HintPath>
+    </Reference>
+    <Reference Include="UnityEngine.PhysicsModule">
+      <HintPath>$(TscSharedAssembliesRoot)$(SptVersion)\UnityEngine.PhysicsModule.dll</HintPath>
+    </Reference>
+    <Reference Include="UnityEngine.UI">
+      <HintPath>$(TscSharedAssembliesRoot)$(SptVersion)\UnityEngine.UI.dll</HintPath>
+    </Reference>
+    <Reference Include="UnityEngine.UIModule">
+      <HintPath>$(TscSharedAssembliesRoot)$(SptVersion)\UnityEngine.UIModule.dll</HintPath>
+    </Reference>
+    <Reference Include="UnityEngine.UIElementsModule">
+      <HintPath>$(TscSharedAssembliesRoot)$(SptVersion)\UnityEngine.UIElementsModule.dll</HintPath>
+    </Reference>
+    <Reference Include="UnityEngine.UnityWebRequestModule">
+      <HintPath>$(TscSharedAssembliesRoot)$(SptVersion)\UnityEngine.UnityWebRequestModule.dll</HintPath>
+    </Reference>
+    <Reference Include="UnityEngine.UnityWebRequestAudioModule">
+      <HintPath>$(TscSharedAssembliesRoot)$(SptVersion)\UnityEngine.UnityWebRequestAudioModule.dll</HintPath>
+    </Reference>
+    <Reference Include="UnityEngine.TextRenderingModule">
+      <HintPath>$(TscSharedAssembliesRoot)$(SptVersion)\UnityEngine.TextRenderingModule.dll</HintPath>
+    </Reference>
+    <Reference Include="Unity.TextMeshPro">
+      <HintPath>$(TscSharedAssembliesRoot)$(SptVersion)\Unity.TextMeshPro.dll</HintPath>
+    </Reference>
+    <Reference Include="UnityToolkit">
+      <HintPath>$(SptBepInExPluginsDir)UnityToolkit\UnityToolkit.dll</HintPath>
+    </Reference>
+    <Reference Include="WTT-ClientCommonLib">
+      <HintPath>$(SptBepInExPluginsDir)WTT-ClientCommonLib\WTT-ClientCommonLib.dll</HintPath>
+    </Reference>
+    <Reference Include="ZLinq">
+      <HintPath>$(SptBepInExPluginsDir)UnityToolkit\ZLinq.dll</HintPath>
+    </Reference>
+    <Reference Include="ZLinq.Unity">
+      <HintPath>$(SptBepInExPluginsDir)UnityToolkit\ZLinq.Unity.dll</HintPath>
+    </Reference>
+    <Reference Include="ZLinq.Unity.UnityCollectoins">
+      <HintPath>$(SptBepInExPluginsDir)UnityToolkit\ZLinq.Unity.UnityCollectoins.dll</HintPath>
+    </Reference>
+    <Reference Include="ZString">
+      <HintPath>$(SptBepInExPluginsDir)UnityToolkit\ZString.dll</HintPath>
+    </Reference>
+  </ItemGroup>
+
+  <!-- The optional TSC Fulton add-on (project/Tylevo.TacticalServicesControl.Fulton) is built in
+       this solution and runs TSC's own code (the service base, the payment, sounds and the log),
+       so it may see TSC's internal types. -->
+  <ItemGroup>
+    <InternalsVisibleTo Include="Tylevo.TacticalServicesControl.Fulton" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <None Remove="build\**" />
+    <Compile Remove="build\**" />
+    <EmbeddedResource Remove="build\**" />
+    <None Remove="obj\**" />
+    <Compile Remove="obj\**" />
+    <EmbeddedResource Remove="obj\**" />
+  </ItemGroup>
+
+  <Target Name="PostBuild" AfterTargets="PostBuildEvent" Condition=" '$(SkipTscDeploy)' != 'true' ">
+    <Exec Command="if not exist &quot;$(SptBepInExPluginsDir)$(SolutionName)&quot; (&#xA;    mkdir &quot;$(SptBepInExPluginsDir)$(SolutionName)&quot;&#xA;)&#xA;&#xA;copy &quot;$(TargetPath)&quot; &quot;$(SptBepInExPluginsDir)$(SolutionName)\$(TargetFileName)&quot;&#xA;(robocopy &quot;$(CopyToOutputDir)&quot; &quot;$(SptBepInExPluginsDir)$(SolutionName)&quot; /E /XF .gitkeep) ^&amp; if %ERRORLEVEL% leq 3 exit 0" />
+    <Exec Condition="Exists('$(DangerCloseLocalRingtone)')" Command="if not exist &quot;$(SptBepInExPluginsDir)$(SolutionName)\assets\content\ui\phone\audio&quot; mkdir &quot;$(SptBepInExPluginsDir)$(SolutionName)\assets\content\ui\phone\audio&quot;&#xA;copy /Y &quot;$(DangerCloseLocalRingtone)&quot; &quot;$(SptBepInExPluginsDir)$(SolutionName)\assets\content\ui\phone\audio\danger-close-ringtone.mp3&quot;" />
+  </Target>
+</Project>

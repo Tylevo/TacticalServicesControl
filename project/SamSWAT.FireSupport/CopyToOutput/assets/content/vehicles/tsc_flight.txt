@@ -1,0 +1,12 @@
+A-10 ThunderBolt II
+Original model by KOG_THORNS
+https://sketchfab.com/ioai25312
+https://sketchfab.com/3d-models/a-10-thunderbolt-ii-623514b5f1f9483a9bbee7f25da77468
+Creative Commons Attribution 4.0 International
+https://creativecommons.org/licenses/by/4.0/
+
+TSC adaptation for the game and Blender previews
+Adjusted scale, axes and placement, prepared the in-flight silhouette, regrouped
+materials and shared textures, adjusted glazing and cabin shading, and made a
+reduced-detail mesh for distant views. Camera work and packaging by TSC.
+No endorsement is implied.

@@ -1,0 +1,21 @@
+<Project>
+  <!-- Build after the TSC solution so the plugin can validate the new Core DLL. -->
+  <PropertyGroup>
+    <LangVersion>latest</LangVersion>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <Nullable>disable</Nullable>
+    <Deterministic>true</Deterministic>
+    <Version>2.0.0</Version>
+  </PropertyGroup>
+  <!--
+    Hh60ValidatedCoreSha256: the SHA-256 of the installed TSC core
+    (BepInEx/plugins/Tylevo.TacticalServicesControl/Tylevo.TacticalServicesControl.Core.dll).
+    The add-on prefers a core with exactly this hash.
+    Audited on Dec 14, 2026 (TSC 2.0 dedicated covered pickup) with tools/verify-native-contract.ps1 -AuditCore: 41 of 41 checks passed.
+    When TSC is rebuilt, the add-on still runs if its runtime member check passes (see TscCoreContract.cs); put the new core hash here after a new audit when convenient.
+  -->
+  <PropertyGroup>
+    <Hh60ValidatedCoreSha256 Condition="'$(Hh60ValidatedCoreSha256)' == ''">FA5615B9C3F8B0DE526D424E6DEF98250D6C9AA40CF2A66C3396A17490712C7A</Hh60ValidatedCoreSha256>
+    <NuGetAudit>false</NuGetAudit>
+  </PropertyGroup>
+</Project>

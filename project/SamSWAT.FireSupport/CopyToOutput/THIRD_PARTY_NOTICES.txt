@@ -1,0 +1,75 @@
+TSC third-party notices
+
+This client package is part of Tylevo's Tactical Services Control. The project is a derivative rework of SamSWAT's original Fire Support and SamSWAT's Fire Support - Arys Reloaded by Arys, distributed with upstream permission and full attribution.
+
+Accurate Circular Radar by Tyrian and Leonana69 inspired the UAV display.
+Source: https://github.com/Leonana69/Tyrian-Radar-Standalone
+Forge: https://sp-mod.com/index.php/mod/1100/accurate-circular-radar
+License listed on Forge: Creative Commons BY 3.0
+
+TSC keeps its own timed UAV activation, payment, Fika sync, and enemy-only filtering.
+
+Project license posture: Creative Commons Attribution-NonCommercial 4.0 International (CC BY-NC 4.0), matching the upstream Arys Reloaded source license. Arys clarified that the Forge/SPT Hub BY-NC 3.0 listing was due to historical site limitations before the Forge migration. Third-party assets keep their own notices and license terms.
+
+UnityToolkit by Arys
+
+Install UnityToolkit separately. Include the plugin and prepatcher on each game client and headless host. Use the same build on every PC.
+SPT 4.1.6  https://github.com/Tylevo/UnityToolkit-New/releases/tag/v2.0.3
+Upstream source  https://github.com/ArysWasTaken/UnityToolkit
+Upstream release  https://github.com/ArysWasTaken/UnityToolkit/releases/tag/v2.0.1
+
+The standalone UnityToolkit ZIP includes the notices for its companion libraries.
+
+MIT License
+
+Copyright (c) 2025 Arys
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+Runtime dependencies installed separately:
+Install WTT CommonLib 3.0.8 with its client, server and serialization prepatcher. For co-op, install Project Fika as well.
+
+User-provided Danger Close ringtone (local/test builds only):
+project/SamSWAT.FireSupport/LocalOnly/danger-close-ringtone.mp3 was supplied by the maintainer and is copied to assets/content/ui/phone/audio/danger-close-ringtone.mp3 only during local deployment. No source or redistribution license has been documented, so it is excluded from release archives. Replace it with an original or explicitly licensed recording, or confirm redistribution rights, before any public release.
+
+Manimal Hacker Mod supplied the original phone assets. TSC 2.0 still uses its handheld phone animation.
+Source: https://github.com/danauraborealis/ManimalHackerMod
+License: MIT License
+
+MIT License
+
+Copyright (c) 2026 danauraborealis
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.

@@ -1,0 +1,86 @@
+{
+  "configSchemaVersion": 4,
+  "revision": 1,
+  "paymentMode": "PhoneAuthorizations",
+  "paymentSource": "StashRoubles",
+  "paymentCurrency": "RUB",
+  "requestCooldownSeconds": 180,
+  "prices": {
+    "A10": 400000,
+    "DoublePass": 700000,
+    "Extraction": 325000,
+    "PriorityExfil": 225000,
+    "Uav": 150000,
+    "FocusedSweep": 60000,
+    "Mortar": 275000,
+    "Escort": 750000,
+    "Fulton": 500000
+  },
+  "enabled": {
+    "A10": true,
+    "DoublePass": true,
+    "Extraction": true,
+    "PriorityExfil": true,
+    "Uav": true,
+    "FocusedSweep": true,
+    "Mortar": true,
+    "Escort": true,
+    "Fulton": true
+  },
+  "adminDashboard": {
+    "enabled": true,
+    "allowRemoteAccess": false,
+    "requireTokenForLocalhost": false
+  },
+  "purchasePersistence": {
+    "enabled": true,
+    "mode": "PersistentAuthorizations",
+    "consumeOn": "AuthorizationAccepted",
+    "refundFailedDispatch": true,
+    "maxStoredAuthorizationsPerService": 2,
+    "pendingUseTimeoutSeconds": 180,
+    "spendCreditsBeforeCash": true,
+    "allowAutoPurchaseOnUse": true
+  },
+  "uav": {
+    "durationSeconds": 480,
+    "rangeMeters": 200,
+    "scanIntervalSeconds": 5
+  },
+  "focusedSweep": {
+    "durationSeconds": 180,
+    "rangeMeters": 100,
+    "scanIntervalSeconds": 0.75
+  },
+  "extraction": {
+    "dispatchDelaySeconds": 8,
+    "waitTimeSeconds": 30,
+    "extractTimeSeconds": 10,
+    "speedMultiplier": 1
+  },
+  "priorityExfil": {
+    "gridWidth": 0,
+    "gridHeight": 0,
+    "dispatchDelaySeconds": 3,
+    "waitTimeSeconds": 20,
+    "extractTimeSeconds": 10,
+    "speedMultiplier": 1.35
+  },
+  "a10": {
+    "secondPassDelaySeconds": 0
+  },
+  "doublePass": {
+    "secondPassDelaySeconds": 35
+  },
+  "serviceCurrencies": {
+    "A10": "Inherit",
+    "DoublePass": "Inherit",
+    "Extraction": "Inherit",
+    "PriorityExfil": "Inherit",
+    "Uav": "Inherit",
+    "FocusedSweep": "Inherit",
+    "Mortar": "Inherit",
+    "Escort": "Inherit",
+    "Fulton": "Inherit"
+  }
+}

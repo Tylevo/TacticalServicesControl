@@ -1,0 +1,6 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <ItemGroup>
+    <Compile Include="../../src/Hh60Controller.cs" Link="Production/Hh60Controller.cs" />
+    <Compile Include="../../src/GlassMaterialPolicy.cs" Link="Production/GlassMaterialPolicy.cs" />
+  </ItemGroup>
+</Project>
