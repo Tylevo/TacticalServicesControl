@@ -33,6 +33,8 @@ Pilot sends the bag by mail after the raid. Quest items can't go in the shipment
 
 ## Troubleshooting
 
+- **“Fulton case unconfirmed by a teammate” when you're alone?** A [headless host](fika.md#troubleshooting) can count bots as teammates. If you see the case, grab a harness and clip in as usual. The plane may take up to 28 seconds longer to return.
+
 - **No prompt?** Move closer and face the case or canister. The harnesses are in a separate case. If there’s no room for both pieces, move to flatter ground and try again.
 - **Seeing placeholder models?** Restore the complete `Tylevo.TacticalServicesControl.Fulton` folder from the same ZIP as the main plugin. Look for `TSC Fulton props loaded` and `TSC Fulton four-person case ready` in `BepInEx/LogOutput.log`.
 - **Prefer fewer effects?** Turn off **F12 → Display → Fulton ride effects** to disable the pickup blur, dark edges and wind. The exit fade stays on. For the individual camera settings, close the game and open `BepInEx/config/com.tylevo.tsc2.fulton.cfg`.

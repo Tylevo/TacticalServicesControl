@@ -64,6 +64,8 @@ If you installed an earlier 2.0 build, move the old `BepInEx/plugins/TscHh60Visu
 
 [Install TSC and both dependencies](docs/dependencies.md). In **Traders → Pilot → Trading**, buy the handheld Uplink for **₽100,000**. Keep it in your inventory or trade it plus **₽50,000** for the wrist version. Equip the wrist version in a special slot.
 
+**Hosting a Fika raid with friends?** Use **Heli pickup** while another player is alive. In 2.0.0 you can still buy **Covered pickup**, but the HH-60 won't launch. [See the Fika guide](docs/fika.md#covered-pickup-with-friends).
+
 Tap **Mouse 4** to open or close the Uplink. Hold it during a UAV scan for a quick look.
 
 - Click **Buy**, **Deploy** or **Radar** at the top. The cursor works as soon as the screen opens.

@@ -76,7 +76,7 @@ Fill the **Cargo Transfer** crate and keep playing. Pilot mails your loot after 
 
 1. Close the game, launcher and server. Remove SamSWAT Fire Support or Arys Reloaded if installed. If you have `BepInEx/plugins/TscHh60Visual`, move that folder out of SPT.
 2. Install [UnityToolkit 2.0.3](https://github.com/Tylevo/UnityToolkit-New/releases/tag/v2.0.3) (plugin and prepatcher) and [WTT CommonLib 3.0.8](https://sp-mod.com/mod/2310/wtt-commonlib) (client, server and serialization prepatcher).
-3. Extract the full TSC ZIP into your **SPT 4.1.6** folder. Merge `BepInEx` and `SPT_Runtime` and replace matching files.
+3. Extract the full TSC ZIP into your **SPT 4.1.6** folder. Merge `BepInEx` and `SPT_Runtime` and replace matching files. The ZIP includes two TSC plugins and one server mod.
 4. Start the server, then launch the game. Find **Pilot** under **Traders**.
 
 ### Pilot
@@ -118,7 +118,7 @@ Updating keeps your saved service prices. To switch to these, open **SIC → Mod
 
 Match TSC versions across the server, players and headless host.
 
-In **player-hosted raids**, the host calls Fulton, Cargo Transfer or Covered pickup. Other players can join Fulton.
+In **player-hosted raids**, the host calls Fulton or Cargo Transfer. Other players can join Fulton. Use **Heli pickup** while another player is alive.
 
 On **headless hosts**, Fulton and Covered pickup are experimental. Only the caller can load the cargo crate.
 
@@ -126,9 +126,13 @@ For co-op mortars, install both mods listed under **Mortars**. Keep one copy of 
 
 ### Known issues
 
+**Covered pickup with friends** · If you're hosting and another player is alive, the Uplink lets you buy Covered pickup but the HH-60 won't launch. Use **Heli pickup** instead. If you already paid, you keep the credit when the call is blocked.
+
+**Fulton on Fika headless** · Playing alone and getting a warning that a teammate hasn't confirmed the case? Fulton can count bots as teammates and add up to 28 seconds to the return flight. If you see the case, grab a harness and clip in as usual.
+
 **Covered pickup on Fika headless** · The HH-60 came in and lowered the hook, but the crew stayed quiet around nearby bots. I changed how the host tells the crew which bots are hostile. I haven’t tested that change in a raid yet.
 
-If you just need the hoist, **Heli pickup** costs less. If it happens again, send both `BepInEx/LogOutput.log` files from the same raid in [Discord](https://discord.gg/CKM7e8AfS). Remove tokens and profile details first.
+If you run into any of these issues, send both `BepInEx/LogOutput.log` files from the same raid in [Discord](https://discord.gg/CKM7e8AfS). Remove tokens and profile details first.
 
 ### Credits
 

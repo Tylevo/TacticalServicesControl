@@ -13,7 +13,7 @@ For **SPT 4.1.6**, download [`Tylevo.TacticalServicesControl-v2.0.0-SPT4.1.6.zip
 1. Close the game, launcher and SPT server. Remove SamSWAT Fire Support or Arys Reloaded if installed. If you have `BepInEx/plugins/TscHh60Visual`, move that folder out of SPT. Move standalone Fulton test builds out of the plugins folder.
 2. Install [WTT CommonLib 3.0.8](https://sp-mod.com/mod/2310/wtt-commonlib). Include the client, server and serialization prepatcher.
 3. Extract [UnityToolkit 2.0.3](https://github.com/Tylevo/UnityToolkit-New/releases/tag/v2.0.3) into your SPT folder. Keep one copy of the plugin and its prepatcher.
-4. Extract the full TSC ZIP into the same folder. Merge `BepInEx` and `SPT_Runtime` and replace matching files. **Fulton Skyhook and Covered pickup are included.** Keep all three client folders together.
+4. Extract the full TSC ZIP into the same folder. Merge `BepInEx` and `SPT_Runtime` and replace matching files. The ZIP includes two TSC plugins and one server mod. Covered pickup is built into the main plugin.
 5. Start the server, then the game. Go to **Traders → Pilot → Trading** to [buy an Uplink](usage.md#get-the-uplink).
 
 If you run the server on a separate PC, put `SPT_Runtime` on the server and `BepInEx` on each player PC and headless host.
@@ -41,7 +41,7 @@ BepInEx/patchers/UnityToolkit/
 
 Stop the server. Back up your profiles and the entire `SPT_Runtime/user/mods/Tylevo.TacticalServicesControl/` folder. Keep `config/` and **all of `storage/`** together. They hold presets, purchases, payment records and pending cargo.
 
-Extract the new ZIP and update every client and headless host before the next raid. If you tried an earlier 2.0 build, replace all three plugin folders with the versions in the same ZIP. Keep your personal settings in `BepInEx/config`.
+Update the server and both TSC plugins from the same ZIP. Each player PC and headless host needs `Tylevo.TacticalServicesControl` and `Tylevo.TacticalServicesControl.Fulton` under `BepInEx/plugins`. Keep your settings in `BepInEx/config`.
 
 Your saved service prices stay in place. To use the new prices, [apply the prices from Balanced](dashboard.md#gameplay-presets). Pilot’s Uplink offers update with the mod.
 

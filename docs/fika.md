@@ -11,9 +11,13 @@ Use matching Fika versions and the [same TSC build](dependencies.md) on the SPT 
 | [Fulton Skyhook](fulton-skyhook.md#multiplayer) | The host calls it. Up to three others can join. | Any player with access can call it. One pickup at a time, up to four riders. Experimental. |
 | Fulton backpack shipment | Host only | Unavailable |
 | [Cargo Transfer](usage.md#send-cargo-home) | Host only | Only the caller can load the crate. It uses the default grid size. |
-| Covered pickup | Host only | Any player with access can call it. Experimental. |
+| Covered pickup | Host only, with no other players alive. | Any player with access can call it. Experimental. |
 
 The host sets prices, cooldowns and available services. Each player pays from their own stash. Only the caller sees their UAV scan.
+
+## Covered pickup with friends
+
+If you're hosting and another player is alive, use **Heli pickup**. In 2.0.0 the Uplink still lets you buy **Covered pickup** for ₽750,000 at the default price. The HH-60 won't launch while another player is alive. If you already paid, you keep the credit when the call is blocked.
 
 ## Covered pickup on a headless host
 
@@ -26,6 +30,8 @@ In a headless raid on Reserve, the HH-60 lowered the hook but the crew stayed qu
 Install [Bring Back Artillery Strikes](https://sp-mod.com/index.php/mod/3182/bring-back-artillery-strikes) and [Fika Sync](https://sp-mod.com/index.php/addon/170/fika-sync-bring-back-artillery-strikes) by Harmony on each client and the headless host. Keep one copy of Fika Sync per install. Check the TSC folder for older copies.
 
 ## Troubleshooting
+
+- **“Fulton case unconfirmed by a teammate” while playing alone?** On a headless host, Fulton can count bots as teammates and add 18 or 28 seconds to the return flight. If you can see the case, grab a harness and clip in as usual. If a real teammate can't see it, check that everyone has the same TSC build.
 
 - **Service locked on a headless host?** Check the TSC build on both PCs. Look for `TSC dedicated services ready.` and the host's service settings in the client's `BepInEx/LogOutput.log`.
 - **Lost access after a restart?** Refresh TSC and check that the caller has unlocked Pilot.
