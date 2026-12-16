@@ -3,7 +3,7 @@
   <Import Project="$(MSBuildThisFileDirectory)Shared.User.props"
           Condition="Exists('$(MSBuildThisFileDirectory)Shared.User.props')" />
   <PropertyGroup>
-    <Version>2.0.0</Version>
+    <Version>2.0.1</Version>
     <AssemblyVersion>$(Version)</AssemblyVersion>
     <FileVersion>$(Version)</FileVersion>
     <TargetSptVersion>4.1.6</TargetSptVersion>

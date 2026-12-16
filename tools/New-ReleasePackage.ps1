@@ -808,7 +808,11 @@ function New-DeterministicZip {
                     $relativePath,
                     [IO.Compression.CompressionLevel]::Optimal
                 )
-                $entry.LastWriteTime = $fixedTimestamp
+                if ($relativePath -match '^BepInEx/(plugins|patchers)/.+\.dll$') {
+                    $entry.LastWriteTime = Get-TscPluginTimestamp -Path $source
+                } else {
+                    $entry.LastWriteTime = $fixedTimestamp
+                }
 
                 $sourceStream = [IO.File]::OpenRead($source)
                 $entryStream = $entry.Open()

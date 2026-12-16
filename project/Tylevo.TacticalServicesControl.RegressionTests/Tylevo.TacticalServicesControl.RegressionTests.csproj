@@ -309,6 +309,7 @@
   <ItemGroup>
     <Compile Include="..\SamSWAT.FireSupport.Server\DeliverySaveRetry.cs" Link="Production\DeliverySaveRetry.cs" />
     <Compile Include="..\SamSWAT.FireSupport.Server\DeliveryManifest.cs" Link="Production\DeliveryManifest.cs" />
+    <Compile Include="..\SamSWAT.FireSupport.Server\StockDeliveryGuard.cs" Link="Production\StockDeliveryGuard.cs" />
     <Compile Include="..\SamSWAT.FireSupport\Unity\ExtractionRouting.cs" Link="Production\ExtractionRouting.cs" />
   </ItemGroup>
   <PropertyGroup Condition="'$(TscPrivateFilming)' == 'true'">

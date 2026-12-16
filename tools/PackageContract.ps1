@@ -1,3 +1,12 @@
+# BepInEx keys its type cache by path and modification time. Give different
+# DLLs different times even when a release replaces a file at the same path.
+function Get-TscPluginTimestamp([string] $Path) {
+    $hash = (Get-FileHash -LiteralPath $Path -Algorithm SHA256).Hash
+    # ZIP stores local times in two-second steps. Use a fixed range starting in 2000.
+    $slot = [Convert]::ToUInt32($hash.Substring(0, 8), 16) % 378691200
+    return [DateTimeOffset]::new(2000, 1, 1, 0, 0, 0, [TimeSpan]::Zero).AddSeconds(2 * $slot)
+}
+
 # Shared by the layout checker and packager. Dependencies are installed
 # separately; a manifest cannot expand the release to ship arbitrary DLLs.
 function Assert-TscOnlyPackageContract {

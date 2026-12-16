@@ -30,6 +30,7 @@ public sealed class FireSupportUh60DeliveryCallbacks(
 	SaveServer saveServer) : IOnUpdate
 {
 	private readonly DeliverySaveRetry _saves = new();
+	private int _processing;
 
 	public async Task<bool> OnUpdateAsync(
 		long secondsSinceLastRun,
@@ -41,8 +42,16 @@ public sealed class FireSupportUh60DeliveryCallbacks(
 			return false;
 		}
 
-		await ProcessDeliveriesAsync(cancellationToken);
-		return true;
+		if (Interlocked.Exchange(ref _processing, 1) != 0) return false;
+		try
+		{
+			await ProcessDeliveriesAsync(cancellationToken);
+			return true;
+		}
+		finally
+		{
+			Volatile.Write(ref _processing, 0);
+		}
 	}
 
 	private async Task ProcessDeliveriesAsync(
@@ -72,7 +81,7 @@ public sealed class FireSupportUh60DeliveryCallbacks(
 			long currentTime = timeUtil.GetTimeStamp();
 			foreach (BtrDelivery package in deliveryList
 				         .Where(package =>
-					         currentTime >= package.ScheduledTime)
+					         currentTime >= package.ScheduledTime && !StockDeliveryGuard.IsHeld(package.ExtensionData))
 				         .ToList())
 			{
 				await ProcessPackageAsync(
@@ -302,11 +311,19 @@ public sealed class FireSupportUh60DeliveryCallbacks(
 		}
 		if (!uh60DeliveryService.TryCaptureDeliveryMessageIds(
 			    sessionId,
-			    "656f0f98d80a697f855d34b1",
-			    out HashSet<string> existingMessageIds))
+			    package,
+			    expectedItems,
+			    out HashSet<string> existingMessageIds,
+			    out bool repeatedMail))
 		{
 			logger.Error(
 				$"TSC could not snapshot the stock BTR dialogue for package {package.Id}; it remains queued.");
+			return false;
+		}
+
+		if (repeatedMail)
+		{
+			await HoldStockPackageAsync(sessionId, package, "multiple matching BTR messages already exist");
 			return false;
 		}
 
@@ -327,15 +344,17 @@ public sealed class FireSupportUh60DeliveryCallbacks(
 		FireSupportDeliveryMailStatus stockMailStatus =
 			uh60DeliveryService.InspectNewDeliveryMessage(
 				sessionId,
-				"656f0f98d80a697f855d34b1",
 				existingMessageIds,
 				expectedItems);
 		if (stockMailStatus != FireSupportDeliveryMailStatus.Complete)
 		{
-			string detail = stockMailStatus ==
-			                FireSupportDeliveryMailStatus.Incomplete
-				? "an incomplete stock mail was observed; automatic retry was stopped for this pass"
-				: "no complete stock mail was observed";
+			if (stockMailStatus == FireSupportDeliveryMailStatus.Incomplete)
+			{
+				await HoldStockPackageAsync(sessionId, package, "the BTR attachments could not be verified", sendException);
+				return false;
+			}
+
+			const string detail = "no stock mail was observed";
 			if (sendException != null)
 			{
 				logger.Error(
@@ -364,6 +383,15 @@ public sealed class FireSupportUh60DeliveryCallbacks(
 		return await TrySaveProfileAsync(
 			sessionId,
 			$"stock BTR delivery package {package.Id}", completeOnRetry);
+	}
+
+	private async Task HoldStockPackageAsync(
+		MongoId sessionId, BtrDelivery package, string reason, Exception? exception = null)
+	{
+		package.ExtensionData = StockDeliveryGuard.Hold(package.ExtensionData);
+		logger.Error($"TSC paused BTR package {package.Id} because {reason}. " +
+			"The original items remain queued. Check the BTR mail before clearing this package.", exception);
+		await TrySaveProfileAsync(sessionId, $"BTR hold for {package.Id}");
 	}
 
 	private Task<bool> TrySaveProfileAsync(MongoId sessionId, string context, Action? completeOnRetry = null) =>

@@ -2,7 +2,7 @@ using SamSWAT.FireSupport.ArysReloaded;
 
 internal static class PilotPolicyTestFixture
 {
-	public const string CurrentVersion = "2.0.0";
+	public const string CurrentVersion = "2.0.1";
 
 	public static TscPilotQuestlinePolicy Create(bool questlineRequired = false)
 	{

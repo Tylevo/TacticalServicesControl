@@ -90,9 +90,11 @@ public sealed class TscPilotQuestlinePolicy
 
 	private static bool IsCompatibleAddon(string? addonVersion, string? addonSpt, string modVersion, string targetSptVersion)
 	{
-		// An in-place upgrade can leave the 4.1.5 quest data installed. The IDs, offers
-		// and objectives are unchanged. Keep validating every data file before activation.
-		if (modVersion == "2.0.0" && targetSptVersion == "4.1.6" && addonSpt == BackwardCompatibleSptVersion)
+		// These earlier packs have the same quests and offers. Still validate the files before activation.
+		if (modVersion == "2.0.1" && targetSptVersion == "4.1.6" && addonSpt == targetSptVersion && addonVersion == "2.0.0")
+			return true;
+
+		if ((modVersion is "2.0.0" or "2.0.1") && targetSptVersion == "4.1.6" && addonSpt == BackwardCompatibleSptVersion)
 			return addonVersion is "2.0.0" or PreviousCompatibleAddonVersion or BackwardCompatibleMainVersion;
 
 		return addonSpt == targetSptVersion && IsCompatibleAddonVersion(addonVersion, modVersion, targetSptVersion);

@@ -17,7 +17,7 @@ The host sets prices, cooldowns and available services. Each player pays from th
 
 ## Covered pickup with friends
 
-If you're hosting and another player is alive, use **Heli pickup**. In 2.0.0 the Uplink still lets you buy **Covered pickup** for ₽750,000 at the default price. The HH-60 won't launch while another player is alive. If you already paid, you keep the credit when the call is blocked.
+If you're hosting and another player is alive, use **Heli pickup**. The Uplink still lets you buy **Covered pickup** for ₽750,000 at the default price. The HH-60 won't launch while another player is alive. If you already paid, you keep the credit when the call is blocked.
 
 ## Covered pickup on a headless host
 

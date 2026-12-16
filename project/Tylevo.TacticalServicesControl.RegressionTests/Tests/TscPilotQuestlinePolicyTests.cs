@@ -73,23 +73,38 @@ internal static class TscPilotQuestlinePolicyTests
 	[RegressionTest]
 	private static void UpgradeTo416RetainsExistingPilotGatesOnlyForReviewedPacks()
 	{
+		foreach (string mainVersion in new[] { "2.0.0", PilotPolicyTestFixture.CurrentVersion })
 		foreach (string version in new[] { "1.3.12", "1.3.13", "2.0.0" })
 		{
 			using var files = new AddonFiles();
 			files.ChangeManifest("version", version);
 			files.ChangeManifest("targetSptVersion", "4.1.5");
 			var policy = new TscPilotQuestlinePolicy();
-			policy.Initialize(files.Root, "2.0.0", "4.1.6");
+			policy.Initialize(files.Root, mainVersion, "4.1.6");
 			policy.Activate();
 			AssertEx.True(policy.QuestlineRequired);
-			AssertStartupFailsClosed(files, "2.0.1", "4.1.6");
-			AssertStartupFailsClosed(files, "2.0.0", "4.1.7");
+			AssertStartupFailsClosed(files, "2.0.2", "4.1.6");
+			AssertStartupFailsClosed(files, mainVersion, "4.1.7");
 			files.ChangeManifest("version", "1.3.14");
-			AssertStartupFailsClosed(files, "2.0.0", "4.1.6");
+			AssertStartupFailsClosed(files, mainVersion, "4.1.6");
 			files.ChangeManifest("version", version);
 			File.WriteAllText(files.Path("db/CustomAssortSchemes/pilot_repeater.json"), "{}");
-			AssertStartupFailsClosed(files, "2.0.0", "4.1.6");
+			AssertStartupFailsClosed(files, mainVersion, "4.1.6");
 		}
+	}
+
+	[RegressionTest]
+	private static void PatchUpgradeAcceptsTheUnchanged416QuestPack()
+	{
+		using var files = new AddonFiles();
+		files.ChangeManifest("version", "2.0.0");
+		var policy = new TscPilotQuestlinePolicy();
+		policy.Initialize(files.Root, PilotPolicyTestFixture.CurrentVersion, "4.1.6");
+		policy.Activate();
+		AssertEx.True(policy.QuestlineRequired);
+		AssertStartupFailsClosed(files, "2.0.2", "4.1.6");
+		files.ChangeManifest("version", "1.3.14");
+		AssertStartupFailsClosed(files, PilotPolicyTestFixture.CurrentVersion, "4.1.6");
 	}
 
 	[RegressionTest]

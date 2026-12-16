@@ -379,19 +379,28 @@ public sealed class FireSupportUh60DeliveryService(
 			: FireSupportDeliveryMailStatus.Incomplete;
 	}
 
-	public bool TryCaptureDeliveryMessageIds(
+	internal bool TryCaptureDeliveryMessageIds(
 		MongoId sessionId,
-		string traderId,
-		out HashSet<string> messageIds)
+		BtrDelivery package,
+		DeliveryManifest expected,
+		out HashSet<string> messageIds,
+		out bool repeatedMail)
 	{
 		messageIds = [];
+		repeatedMail = false;
 		if (!TryGetDialogueMessages(
 			    sessionId,
-			    traderId,
+			    BtrTraderId,
 			    out List<Message> messages))
 		{
 			return false;
 		}
+
+		repeatedMail = StockDeliveryGuard.HasRepeatedMail(package.ScheduledTime, expected,
+			messages.Where(m => m.MessageType == MessageType.BtrItemsDelivery &&
+				m.RewardCollected != true && m.Items?.Data is { Count: > 0 })
+				.Select(m => (m.Id.ToString(), m.DateTime,
+					(Func<DeliveryManifest?>)(() => CaptureManifest(m.Items!.Data!)))));
 
 		messageIds = new HashSet<string>(
 			messages
@@ -402,13 +411,12 @@ public sealed class FireSupportUh60DeliveryService(
 
 	internal FireSupportDeliveryMailStatus InspectNewDeliveryMessage(
 		MongoId sessionId,
-		string traderId,
 		IReadOnlySet<string> existingMessageIds,
 		DeliveryManifest expectedItems)
 	{
 		if (!TryGetDialogueMessages(
 			    sessionId,
-			    traderId,
+			    BtrTraderId,
 			    out List<Message> messages))
 		{
 			return FireSupportDeliveryMailStatus.Incomplete;
@@ -424,6 +432,7 @@ public sealed class FireSupportUh60DeliveryService(
 		}
 
 		return newMessages.Any(message =>
+			message.MessageType == MessageType.BtrItemsDelivery &&
 			MessageContainsExpectedItems(message, expectedItems))
 			? FireSupportDeliveryMailStatus.Complete
 			: FireSupportDeliveryMailStatus.Incomplete;

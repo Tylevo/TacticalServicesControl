@@ -4,7 +4,7 @@ This optional add-on gives you three quests to earn the Uplink and unlock Pilot'
 
 ## Install
 
-Install **Tactical Services Control 2.0.0 for SPT 4.1.6** and its dependencies first. If you already have Pilot Questline 1.3.12 or 1.3.13 for SPT 4.1.5, you can keep it. The quests are the same.
+Install **Tactical Services Control 2.0.1 for SPT 4.1.6** and its dependencies first. If you already have Pilot Questline 1.3.12 or 1.3.13 for SPT 4.1.5, you can keep it. The quests are the same.
 
 1. Stop the SPT server. Back up your profiles and TSC storage.
 2. Merge the add-on's `SPT_Runtime` folder into your SPT folder. In Fika, only the server needs the add-on.

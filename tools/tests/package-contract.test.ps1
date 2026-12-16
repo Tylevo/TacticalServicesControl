@@ -23,6 +23,16 @@ $temporaryRoot = Join-Path ([IO.Path]::GetTempPath()) ('tsc-package-contract-' +
 [void] [IO.Directory]::CreateDirectory($temporaryRoot)
 try {
     $manifestText = Get-Content -LiteralPath (Join-Path $toolsRoot 'package-layout.allowlist.json') -Raw
+    $plugin = Join-Path $temporaryRoot 'test.dll'
+    [IO.File]::WriteAllBytes($plugin, [byte[]] (1, 2, 3))
+    $stamp = Get-TscPluginTimestamp $plugin
+    if ($stamp.Year -lt 2000 -or $stamp.Second % 2 -ne 0 -or $stamp -ne (Get-TscPluginTimestamp $plugin)) {
+        throw 'Unstable BepInEx ZIP timestamp.'
+    }
+    [IO.File]::WriteAllBytes($plugin, [byte[]] (1, 2, 4))
+    if ($stamp -eq (Get-TscPluginTimestamp $plugin)) { throw 'Changed DLL would reuse its cached plugin ID.' }
+    Write-Host 'PASS deterministic plugin timestamp changes with DLL contents'
+
     $manifest = $manifestText | ConvertFrom-Json
     Assert-TscOnlyPackageContract -Manifest $manifest
     Write-Host 'PASS reviewed manifest declares five TSC DLLs, eight Unity bundles, the wrist pack and HH-60 assets'

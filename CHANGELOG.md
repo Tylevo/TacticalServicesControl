@@ -1,5 +1,12 @@
 # Changelog
 
+## 2.0.1
+
+- **Fulton** could fail to load after an upgrade because BepInEx still saw TSC 1.3.13. Installing the full 2.0.1 ZIP refreshes the plugin versions automatically.
+- **BTR delivery** could send the same bag every 30 seconds. TSC now checks the contents of each bag even when SPT changes the item IDs. If the server can't verify a delivery, it pauses that package and keeps the items in the queue. Other deliveries still go through.
+
+**Already getting duplicate mail?** Leave the extra copies unclaimed. This update keeps existing mail. If the server logs `TSC paused BTR package`, send the package ID in [Discord](https://discord.gg/CKM7e8AfS). Keep your profile files private.
+
 ## 2.0.0
 
 This build targets **SPT 4.1.6** with **UnityToolkit 2.0.3** and **WTT CommonLib 3.0.8**.

@@ -2,7 +2,7 @@
 
 # Install TSC 2.0
 
-For **SPT 4.1.6**, download [`Tylevo.TacticalServicesControl-v2.0.0-SPT4.1.6.zip`](https://github.com/Tylevo/TacticalServicesControl/releases/tag/v2.0.0) under **Assets**. GitHub's **Source code** downloads are for [building the mod](../BUILDING.md) and don't include the wrist model or the Icebreaker HH-60 and crew.
+For **SPT 4.1.6**, download [`Tylevo.TacticalServicesControl-v2.0.1-SPT4.1.6.zip`](https://github.com/Tylevo/TacticalServicesControl/releases/tag/v2.0.1) under **Assets**. GitHub's **Source code** downloads are for [building the mod](../BUILDING.md) and don't include the wrist model or the Icebreaker HH-60 and crew.
 
 > **Moving from 1.x?** Empty the fourth special slot if your build added one. TSC 2.0 uses the standard slots. [Back up your profiles and TSC data](#updating-tsc) before replacing files.
 
@@ -42,6 +42,10 @@ BepInEx/patchers/UnityToolkit/
 Stop the server. Back up your profiles and the entire `SPT_Runtime/user/mods/Tylevo.TacticalServicesControl/` folder. Keep `config/` and **all of `storage/`** together. They hold presets, purchases, payment records and pending cargo.
 
 Update the server and both TSC plugins from the same ZIP. Each player PC and headless host needs `Tylevo.TacticalServicesControl` and `Tylevo.TacticalServicesControl.Fulton` under `BepInEx/plugins`. Keep your settings in `BepInEx/config`.
+
+**Still seeing `com.tylevo.tsc2` missing?** Confirm you replaced the files in both TSC plugin folders. Close the game and rename `BepInEx/cache/chainloader_typeloader.dat` to `chainloader_typeloader.dat.bak`. Launch again and check `BepInEx/LogOutput.log` for TSC and Fulton 2.0.1.
+
+**Already getting duplicate mail?** Leave the extra copies unclaimed. This update keeps existing mail. If the server logs `TSC paused BTR package`, send the package ID in [Discord](https://discord.gg/CKM7e8AfS). Keep your profile files private.
 
 Your saved service prices stay in place. To use the new prices, [apply the prices from Balanced](dashboard.md#gameplay-presets). Pilot’s Uplink offers update with the mod.
 
